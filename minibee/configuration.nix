@@ -6,6 +6,7 @@
       ./hardware-configuration.nix
       ./services.nix
       ./services/homer.nix
+      ./services/navidrome.nix
       ../shared/git-personal.nix
       ../shared/home.nix
     ];
@@ -37,18 +38,22 @@
   };
 
   # Automount
-  services.udisks2.enable = true;
-  services.gvfs.enable = true;
-  services.devmon.enable = true;
-  security.polkit.extraConfig = ''
-    polkit.addRule(function(action, subject) {
-      if (action.id.indexOf("org.freedesktop.udisks2.") === 0) {
-        if (subject.isInGroup("wheel")) {
-    return polkit.Result.YES;
-        }
-      }
-    });
-  '';
+  # services.udisks2.enable = true;
+  # services.gvfs.enable = true;
+  # services.devmon.enable = true;
+  # security.polkit.extraConfig = ''
+  #   polkit.addRule(function(action, subject) {
+  #     if (action.id.indexOf("org.freedesktop.udisks2.") === 0) {
+  #       if (subject.isInGroup("wheel")) {
+  #   return polkit.Result.YES;
+  #       }
+  #     }
+  #   });
+  # '';
+  
+  environment.systemPackages = with pkgs; [
+    usbutils
+  ];
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;

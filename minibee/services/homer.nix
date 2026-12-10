@@ -20,11 +20,6 @@
               url = "javascript:void(window.open(`//\${location.hostname}:8096`))";
             }
             {
-              name = "Jellyfin (nixarr)";
-              subtitle = "Media Server";
-              url = "javascript:void(window.open(`//\${location.hostname}:8097`))";
-            }
-            {
               name = "Navidrome";
               subtitle = "Music Server";
               url = "javascript:void(window.open(`//\${location.hostname}:4533`))";
@@ -53,7 +48,7 @@
             {
               name = "Radarr";
               subtitle = "Movies";
-              url = "javascript:void(window.open(`//\${location.hostname}:7171`))";
+              url = "javascript:void(window.open(`//\${location.hostname}:7878`))";
             }
             {
               name = "Prowlarr";

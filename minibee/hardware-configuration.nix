@@ -24,6 +24,17 @@
       options = [ "fmask=0077" "dmask=0077" ];
     };
 
+  fileSystems."/mnt/external1" =
+    { device = "/dev/disk/by-uuid/36631632-ad35-4330-b92c-c598ba72fb8a";
+      fsType = "ext4";
+      options = [
+        "noauto"
+        "nofail"
+        "x-systemd.automount"
+        "x-systemd.idle-timeout=60"
+      ];
+  };
+
   swapDevices =
     [ { device = "/dev/disk/by-uuid/5ea1847d-6c06-4f55-aa04-1dc2e69791ad"; }
     ];

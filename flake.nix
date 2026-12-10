@@ -7,6 +7,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     catppuccin.url = "github:catppuccin/nix/release-26.05";
+    nixarr.url = "github:nix-media-server/nixarr";
   };
 
   outputs =
