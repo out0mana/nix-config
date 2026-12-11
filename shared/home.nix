@@ -1,6 +1,5 @@
 {
   inputs,
-  isNixOS,
   pkgs,
   user,
   ...
@@ -17,27 +16,20 @@ let
 
     home = {
       username = user.name;
-      homeDirectory =
-        if pkgs.stdenv.hostPlatform.isDarwin then
-          "/Users/${user.name}"
-        else
-          "/home/${user.name}";
+      homeDirectory = "/home/${user.name}";
       stateVersion = "26.05";
     };
 
     programs.home-manager.enable = true;
   };
 in
-if isNixOS then
-  {
-    imports = [ inputs.home-manager.nixosModules.home-manager ];
+{
+  imports = [ inputs.home-manager.nixosModules.home-manager ];
 
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      extraSpecialArgs = { inherit inputs user; };
-      users.${user.name} = homeModule;
-    };
-  }
-else
-  homeModule
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    extraSpecialArgs = { inherit inputs user; };
+    users.${user.name} = homeModule;
+  };
+}

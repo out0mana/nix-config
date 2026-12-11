@@ -12,14 +12,6 @@
 let
   version = "0.99.1";
   releases = {
-    x86_64-darwin = {
-      arch = "darwin-x64";
-      hash = "sha256-mtb8NW9NCLnRDopvkprBukkI3VM1RLqYnFTHO5K1PhM=";
-    };
-    aarch64-darwin = {
-      arch = "darwin-arm64";
-      hash = "sha256-RpKrodzUghm2HttOzrw8M/YZnr5lKZIo/OW6acMaI6Y=";
-    };
     x86_64-linux = {
       arch = "linux-x64";
       hash = "sha256-yBuaNnuymF+kWiwNTxKxR6zENlVoORClq/k3/iIghCU=";

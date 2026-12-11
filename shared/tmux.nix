@@ -4,14 +4,6 @@
   programs.tmux = {
     enable = true;
     terminal = "tmux-direct";
-    plugins = [
-      {
-        plugin = pkgs.tmuxPlugins.catppuccin;
-        extraConfig = ''
-          set -g @catppuccin_flavor "mocha"
-        '';
-      }
-    ];
     extraConfig = ''
       set -g mouse on
       set-option -g default-terminal "screen-256color"
