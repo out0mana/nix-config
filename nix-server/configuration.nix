@@ -9,6 +9,7 @@
       ./services/navidrome.nix
       ../shared/git-personal.nix
       ../shared/home.nix
+      ../shared/sops-nix.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
