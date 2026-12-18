@@ -10,6 +10,9 @@
       ../shared/git-personal.nix
       ../shared/home.nix
       ../shared/sops-nix.nix
+      ../shared/tailscale.nix
+      ../shared/technitium.nix
+      ../shared/nginx.nix
     ];
 
   boot.loader.systemd-boot.enable = true;

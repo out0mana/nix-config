@@ -6,7 +6,7 @@
     openFirewall = true;
     settings = {
       Address = "0.0.0.0";
-      MusicFolder = "/run/media/${user.name}/External/music";
+      MusicFolder = "/mnt/external1/music";
       Datafolder = "/home/${user.name}/services/navidrome";
     };
   };

@@ -4,7 +4,8 @@
     enable = true;
     virtualHost = {
       nginx.enable = true;
-      domain = "localhost";
+      domain = "ew.lan";
+      # domain = "localhost";
     };
     settings = {
       header = false;
@@ -71,6 +72,11 @@
               subtitle = "Router Admin";
               url = "http://192.168.1.1";
               target = "_blank";
+            }
+            {
+              name = "Technitium";
+              subtitle = "DNS";
+              url = "javascript:void(window.open(`//\${location.hostname}:5380`))";
             }
           ];
         }
