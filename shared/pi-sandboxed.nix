@@ -1,17 +1,20 @@
 {
+  inputs,
   lib,
   pkgs,
   ...
 }:
 
 let
-  pi = lib.getExe (pkgs.callPackage ./pi-latest.nix { });
+  pi = lib.getExe inputs.pi.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   piSandboxed =
       pkgs.writeShellApplication {
         name = "pi";
         runtimeInputs = [ pkgs.bubblewrap ];
         text = ''
+          mkdir -p "$HOME/.pi"
+
           sandbox=(
             --die-with-parent
             --unshare-all
