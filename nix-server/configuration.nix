@@ -5,6 +5,7 @@
     [
       ./hardware-configuration.nix
       ./services.nix
+      ./services/registry.nix
       ./services/homer.nix
       ./services/navidrome.nix
       ../shared/git-personal.nix

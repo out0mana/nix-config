@@ -1,36 +1,25 @@
-{ ... }:
+{ config, lib, ... }:
+let
+  cfg = config.homelab;
+  proxiedServices = lib.filter (s: s.proxy && s.port != null) cfg.services;
+in
 {
   services.nginx = {
-      enable = true;
-      recommendedProxySettings = true;
-      recommendedTlsSettings = true;
-      virtualHosts."jellyfin.ew.lan" =  {
-        # enableACME = true;
-        # forceSSL = true;
-        locations."/" = {
-          proxyPass = "http://127.0.0.1:8096";
-          proxyWebsockets = true; # needed if you need to use WebSocket
-          extraConfig =
-            # required when the target is also TLS server with multiple hosts
-            "proxy_ssl_server_name on;" +
-            # required when the server wants to use HTTP Authentication
-            "proxy_pass_header Authorization;"
-            ;
-        };
-      };
-      virtualHosts."navidrome.ew.lan" =  {
-        locations."/" = {
-          proxyPass = "http://127.0.0.1:4533";
-          proxyWebsockets = true; # needed if you need to use WebSocket
-          extraConfig =
-            # required when the target is also TLS server with multiple hosts
-            "proxy_ssl_server_name on;" +
-            # required when the server wants to use HTTP Authentication
-            "proxy_pass_header Authorization;"
-            ;
-        };
-      };
- 
-  };
+    enable = true;
+    recommendedProxySettings = true;
+    recommendedTlsSettings = true;
 
+    virtualHosts = lib.listToAttrs (map (s:
+      lib.nameValuePair "${s.subdomain}.${cfg.domain}" {
+        locations."/" = {
+          proxyPass = "http://127.0.0.1:${toString s.port}";
+          proxyWebsockets = s.websockets;
+          extraConfig = ''
+            proxy_ssl_server_name on;
+            proxy_pass_header Authorization;
+          '';
+        };
+      }
+    ) proxiedServices);
+  };
 }
