@@ -8,6 +8,7 @@
       ./services/registry.nix
       ./services/homer.nix
       ./services/navidrome.nix
+      ./services/pi-roam.nix
       ../shared/git-personal.nix
       ../shared/home.nix
       ../shared/sops-nix.nix

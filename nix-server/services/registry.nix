@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 {
   options.homelab = {
     domain = lib.mkOption {
@@ -104,6 +104,15 @@
         subtitle = "Book Server";
         group = "Services";
         port = 8083;
+      }
+      {
+        subdomain = "pi-roam";
+        name = "Pi Roam";
+        subtitle = "Agent Platform";
+        group = "Services";
+        port = 8799;
+        url = "http://pi-roam.${config.homelab.domain}/_pi-roam/sign-in/local/";
+        proxy = false;
       }
       {
         subdomain = "qbittorrent";
